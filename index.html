@@ -377,7 +377,7 @@
     <div class="booking-card">
       <h2 class="section-title">Запись онлайн</h2>
       <p class="section-subtitle">Оставьте заявку — мы перезвоним в течение 15 минут, чтобы подтвердить время.</p>
-      <form id="booking-form" action="https://formspree.io/f/xgaywbyd" method="post" novalidate>
+      <form id="booking-form" method="post" novalidate>
         <div class="form-row">
           <div class="form-group">
             <label for="name">Имя</label>
@@ -452,10 +452,6 @@
   const successMsg = document.getElementById('form-success');
   const errorMsg = document.getElementById('form-error');
 
-  // ⚠️ ВАЖНО: замените YOUR_FORM_ID на свой реальный ID из Formspree
-  // Зарегистрируйтесь на https://formspree.io, создайте форму и скопируйте URL вида:
-  // https://formspree.io/f/xxxxxxxx
-  const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xgaywbyd';
 
   form.addEventListener('submit', async function (e) {
     e.preventDefault();
@@ -491,30 +487,14 @@
     submitBtn.disabled = true;
     submitBtn.textContent = 'Отправка...';
 
-    const formData = new FormData(form);
-    formData.append('master', master || 'Любой мастер');
+    // Интеграция с Formspree удалена — заявка не отправляется на сторонние сервисы.
+    // Сообщение о принятой заявке показывается только локально.
+    form.reset();
+    successMsg.style.display = 'block';
+    successMsg.scrollIntoView({ behavior: 'smooth', block: 'center' });
 
-    try {
-      const response = await fetch(FORMSPREE_ENDPOINT, {
-        method: 'POST',
-        headers: { 'Accept': 'application/json' },
-        body: formData
-      });
-
-      if (response.ok) {
-        form.reset();
-        successMsg.style.display = 'block';
-        successMsg.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      } else {
-        throw new Error('Ошибка сервера');
-      }
-    } catch (err) {
-      errorMsg.style.display = 'block';
-      errorMsg.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    } finally {
-      submitBtn.disabled = false;
-      submitBtn.textContent = 'Записаться';
-    }
+    submitBtn.disabled = false;
+    submitBtn.textContent = 'Записаться';
   });
 </script>
 
